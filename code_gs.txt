@@ -1,0 +1,16 @@
+function doGet() {
+
+  const sheet = SpreadsheetApp
+    .openById('1KU-rf6GQuK0C_gDeoMhJZuYwngmO8PcjEY1zud9TMvA')
+    .getSheetByName('Sheet1');
+
+  const url = sheet.getRange('A1').getValue();
+
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      success: true,
+      url: url
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+
+}
